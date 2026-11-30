@@ -154,7 +154,7 @@ app.post('/api/analyze', upload.single('resumeFile'), async (req, res) => {
       return res.status(400).json({ error: 'Укажите GitHub username' });
     }
 
-    // 1. Извлекаем текст резюме (из PDF или текстового поля)
+    //  Извлекаем текст резюме (из PDF или текстового поля)
     let finalResumeText = resumeText.trim();
     if (req.file) {
       const parser = new PDFParse({ data: req.file.buffer });
@@ -166,10 +166,10 @@ app.post('/api/analyze', upload.single('resumeFile'), async (req, res) => {
       finalResumeText = 'Резюме не предоставлено — оценивай преимущественно на основе GitHub-профиля.';
     }
 
-    // 2. Собираем данные с GitHub
+    //  Собираем данные с GitHub
     const githubData = await fetchGitHubData(githubUsername.trim());
 
-    // 3. Формируем промпт под цель пользователя
+    // Формируем промпт под цель пользователя
     const goalContext =
       goal === 'internship'
         ? 'поиск первой стажировки или Junior-позиции в IT-компании (оценивай коммерческую применимость стека, чистоту Git, наличие деплоев и понятных README)'
@@ -188,11 +188,11 @@ ${finalResumeText}
 Выдай объективную, честную оценку без лести, с конкретными техническими рекомендациями на русском языке.
 `;
 
-    // 4. Запрос к Gemini API со структурированным выводом
+    // Запрос к Gemini API со структурированным выводом
     const response = await generateWithRetry(prompt);
     const aiResult = JSON.parse(response.text);
 
-    // 5. Возвращаем объединенный ответ фронтенду
+    //  Возвращаем объединенный ответ фронтенду
     return res.json({
       profile: githubData.profile,
       ...aiResult
