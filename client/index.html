@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Resume Analyzer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/main.css" />
+  </head>
+  <body>
+    <!-- Хедер-липучка -->
+    <header class="header">
+      <div class="container">
+        <div class="header__container">
+          <div class="header__logo">
+            <a
+              class="header__logo-icon"
+              href="./index.html"
+              aria-label="AI Resume Analyzer"
+            >
+              <svg width="28" height="28">
+                <use href="./images/logo.svg#icon-logo"></use>
+              </svg>
+            </a>
+            <span class="header__logo-text">AI Resume Analyzer</span>
+          </div>
+          <div class="header__actions">
+            <button class="header__button button demo-btn" type="button">
+              Пример отчёта
+            </button>
+            <button
+              class="theme-toggle button"
+              type="button"
+              aria-label="Переключить тему"
+            >
+              <svg class="theme-toggle__sun" width="18" height="18">
+                <use href="./images/icons.svg#icon-sun"></use>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Секция 1: Форма -->
+      <section class="form-section section" id="form-screen">
+        <div class="container">
+          <div class="form-section__container">
+            <h1 class="form-section__title">
+              Оцените своё портфолио за пару минут
+            </h1>
+            <p class="form-section__subtitle">
+              Укажите GitHub и резюме — ИИ вернёт оценку от 0 до 100, разбор
+              проектов и план на 2 недели.
+            </p>
+
+            <form class="form-card" name="analyze-form" autocomplete="off">
+              <fieldset class="form-card__group">
+                <legend class="form-card__label">Цель анализа</legend>
+                <div class="segmented-control">
+                  <input
+                    class="segmented-control__input visually-hidden"
+                    type="radio"
+                    id="goal-university"
+                    name="goal"
+                    value="university"
+                    checked
+                  />
+                  <label class="segmented-control__label" for="goal-university">
+                    Поступление в вуз / грант
+                  </label>
+
+                  <input
+                    class="segmented-control__input visually-hidden"
+                    type="radio"
+                    id="goal-internship"
+                    name="goal"
+                    value="internship"
+                  />
+                  <label class="segmented-control__label" for="goal-internship">
+                    Поиск первой стажировки
+                  </label>
+                </div>
+              </fieldset>
+
+              <div class="form-card__group">
+                <label class="form-card__label" for="github-username">
+                  GitHub Username
+                </label>
+                <div class="input-field">
+                  <span class="input-field__prefix">github.com/</span>
+                  <input
+                    class="input-field__input"
+                    type="text"
+                    id="github-username"
+                    name="githubUsername"
+                    placeholder="haeriinshi"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="form-card__group resume-box">
+                <span class="form-card__label">Резюме</span>
+
+                <input
+                  class="resume-box__radio visually-hidden"
+                  type="radio"
+                  id="resume-text"
+                  name="resumeMode"
+                  checked
+                />
+                <input
+                  class="resume-box__radio visually-hidden"
+                  type="radio"
+                  id="resume-pdf"
+                  name="resumeMode"
+                />
+
+                <div class="mode-tabs">
+                  <label class="mode-tabs__item" for="resume-text">
+                    Вставить текст
+                  </label>
+                  <label class="mode-tabs__item" for="resume-pdf">
+                    Загрузить PDF
+                  </label>
+                </div>
+
+                <div class="resume-box__panel resume-box__panel--text">
+                  <label class="visually-hidden" for="resume-textarea">
+                    Текст резюме
+                  </label>
+                  <textarea
+                    class="input-field input-field__textarea"
+                    id="resume-textarea"
+                    name="resumeText"
+                    rows="6"
+                    placeholder="Вставьте текст резюме..."
+                  ></textarea>
+                </div>
+
+                <!-- Дропбокс для пдф, надо подключить 
+                + чтобы менялся текстбокс на дропбокс -->
+
+                <div class="resume-box__panel resume-box__panel--pdf is-hidden">
+                  <label class="file-dropzone" for="resume-file">
+                    
+                    <!-- /Значек загрузки добавить через свг/ -->
+
+                    <span class="file-dropzone__title">
+                      Перетащите PDF сюда или выберите файл
+                    </span>
+                    <span class="file-dropzone__hint">Только .pdf</span>
+                    <input
+                      class="visually-hidden"
+                      type="file"
+                      id="resume-file"
+                      name="resumeFile"
+                      accept=".pdf"
+                    />
+                  </label>
+                </div>
+              </div>
+
+              <button
+                class="form-card__submit button button--primary button--wide"
+                type="submit"
+              >
+                Проанализировать профиль
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- Секция 2: Загрузка -->
+      <section
+        class="loader-section section is-hidden"
+        id="loader"
+        aria-live="polite"
+      >
+        <div class="container">
+          <div class="loader-card">
+            <svg
+              class="loader-card__spinner"
+              width="56"
+              height="56"
+              viewBox="0 0 56 56"
+              aria-hidden="true"
+            >
+              <circle class="loader-card__track" cx="28" cy="28" r="22" />
+              <circle class="loader-card__arc" cx="28" cy="28" r="22" />
+            </svg>
+            <h2 class="loader-card__title">
+              Изучаем GitHub и формируем рекомендации…
+            </h2>
+            <div class="loader-card__statuses">
+              <p class="loader-card__status">Читаем репозитории</p>
+              <p class="loader-card__status">Анализируем резюме</p>
+              <p class="loader-card__status">Формируем рекомендации</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Секция 3: Каркас дашборда пользователя -->
+      <section class="dashboard-section section is-hidden" id="dashboard">
+        <div class="container">
+          <h2 class="visually-hidden">Результаты анализа</h2>
+
+          <div class="dashboard__top">
+            <article class="profile-card">
+              <div class="profile-card__info">
+                <img class="profile-card__avatar" src="" alt="Аватар" width="64" height="64"/>
+                <div class="profile-card__meta">
+                  <h3 class="profile-card__name"></h3>
+                  <span class="profile-card__nick"></span>
+                  <p class="profile-card__repos"></p>
+                </div>
+              </div>
+              <div class="score-ring" aria-hidden="true">
+                <svg
+                  class="score-ring__svg"
+                  width="140"
+                  height="140"
+                  viewBox="0 0 140 140"
+                >
+                  <circle class="score-ring__track" cx="70" cy="70" r="58" />
+                  <circle class="score-ring__value" cx="70" cy="70" r="58" />
+                </svg>
+                <div class="score-ring__center">
+                  <span class="score-ring__points"></span>
+                  <span class="score-ring__max">из 100</span>
+                </div>
+              </div>
+              <span class="status-badge"></span>
+            </article>
+
+            <article class="verdict-card">
+              <h3 class="verdict-card__title">Вердикт ИИ</h3>
+              <p class="verdict-card__text"></p>
+              <ul class="metrics-list">
+                <li class="metric-row">
+                  <div class="metric-row__head">
+                    <span class="metric-row__label">Качество GitHub</span>
+                    <span class="metric-row__value"></span>
+                  </div>
+                  <div class="metric-row__bar">
+                    <span class="metric-row__fill"></span>
+                  </div>
+                </li>
+                <li class="metric-row">
+                  <div class="metric-row__head">
+                    <span class="metric-row__label">Оформление резюме</span>
+                    <span class="metric-row__value"></span>
+                  </div>
+                  <div class="metric-row__bar">
+                    <span class="metric-row__fill"></span>
+                  </div>
+                </li>
+                <li class="metric-row">
+                  <div class="metric-row__head">
+                    <span class="metric-row__label">Сложность проектов</span>
+                    <span class="metric-row__value"></span>
+                  </div>
+                  <div class="metric-row__bar">
+                    <span class="metric-row__fill"></span>
+                  </div>
+                </li>
+                <li class="metric-row">
+                  <div class="metric-row__head">
+                    <span class="metric-row__label">Соответствие цели</span>
+                    <span class="metric-row__value"></span>
+                  </div>
+                  <div class="metric-row__bar">
+                    <span class="metric-row__fill"></span>
+                  </div>
+                </li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="dashboard__middle">
+            <article class="insights-card">
+              <h2 class="insights-card__title">Сильные стороны</h2>
+              <ul
+                class="insights-card__list insights-card__list--strengths"
+              ></ul>
+            </article>
+
+            <article class="insights-card">
+              <h2 class="insights-card__title">Точки роста</h2>
+              <ul
+                class="insights-card__list insights-card__list--improvements"
+              ></ul>
+            </article>
+          </div>
+
+          <h2 class="dashboard__title">Проверенные репозитории</h2>
+          <ul class="repos-grid"></ul>
+
+          <article class="plan-card">
+            <h2 class="plan-card__title">План на 2 недели</h2>
+            <ul class="plan-card__list"></ul>
+          </article>
+
+          <div class="dashboard__actions">
+            <button class="button button--large restart-btn" type="button">
+              Проверить другой профиль
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Модальное окно: Пример отчёта -->
+    <div
+      class="sample-modal is-hidden"
+      id="sample-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="sample-title"
+    >
+      <div class="sample-modal__top">
+        <div class="container">
+          <div class="sample-modal__bar">
+            <h2 class="sample-modal__title" id="sample-title">Пример отчёта</h2>
+            <button
+              class="sample-modal__close button"
+              type="button"
+              aria-label="Закрыть пример отчёта"
+            >
+              <svg width="18" height="18">
+                <use href="./images/icons.svg#icon-cross"></use>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="sample-modal__content">
+          <div class="dashboard__top">
+            <article class="profile-card">
+              <div class="profile-card__info">
+                <img
+                  class="profile-card__avatar"
+                  src="https://github.com/haeriinshi.png"
+                  alt="Аватар haeriinshi"
+                  width="64"
+                  height="64"
+                />
+                <div class="profile-card__meta">
+                  <h3 class="profile-card__name">Haerin Shi</h3>
+                  <a
+                    class="profile-card__nick"
+                    href="https://github.com/haeriinshi"
+                    target="_blank"
+                    rel="noopener"
+                  >
+                    github.com/haeriinshi
+                  </a>
+                  <p class="profile-card__repos">12 репозиториев</p>
+                </div>
+              </div>
+              <div class="score-ring">
+                <svg
+                  class="score-ring__svg score-ring__svg--medium"
+                  width="140"
+                  height="140"
+                  viewBox="0 0 140 140"
+                  role="img"
+                  aria-label="Общий балл 72 из 100"
+                >
+                  <circle class="score-ring__track" cx="70" cy="70" r="58" />
+                  <circle
+                    class="score-ring__value"
+                    cx="70"
+                    cy="70"
+                    r="58"
+                    style="--score: 72"
+                  />
+                </svg>
+                <p class="score-ring__center">
+                  <span class="score-ring__points">72</span>
+                  <span class="score-ring__max">из 100</span>
+                </p>
+              </div>
+              <span class="status-badge status-badge--medium"
+                >Средний уровень</span
+              >
+            </article>
+
+            <article class="verdict-card">
+              <h3 class="verdict-card__title">Вердикт ИИ</h3>
+              <p class="verdict-card__text">
+                Хорошая база и аккуратные репозитории, но проектам не хватает
+                сложности, а резюме — конкретных результатов. Для стажировки
+                добавьте один проект с тестами и деплоем.
+              </p>
+              <ul class="metrics-list">
+                <li class="metric-row">
+                  <div class="metric-row__head">
+                    <span class="metric-row__label">Качество GitHub</span>
+                    <span class="metric-row__value metric-row__value--high"
+                      >82</span
+                    >
+                  </div>
+                  <div class="metric-row__bar">
+                    <span
+                      class="metric-row__fill metric-row__fill--high"
+                      style="--value: 82%"
+                    ></span>
+                  </div>
+                </li>
+                <li class="metric-row">
+                  <div class="metric-row__head">
+                    <span class="metric-row__label">Оформление резюме</span>
+                    <span class="metric-row__value metric-row__value--medium"
+                      >64</span
+                    >
+                  </div>
+                  <div class="metric-row__bar">
+                    <span
+                      class="metric-row__fill metric-row__fill--medium"
+                      style="--value: 64%"
+                    ></span>
+                  </div>
+                </li>
+                <li class="metric-row">
+                  <div class="metric-row__head">
+                    <span class="metric-row__label">Сложность проектов</span>
+                    <span class="metric-row__value metric-row__value--low"
+                      >38</span
+                    >
+                  </div>
+                  <div class="metric-row__bar">
+                    <span
+                      class="metric-row__fill metric-row__fill--low"
+                      style="--value: 38%"
+                    ></span>
+                  </div>
+                </li>
+                <li class="metric-row">
+                  <div class="metric-row__head">
+                    <span class="metric-row__label">Соответствие цели</span>
+                    <span class="metric-row__value metric-row__value--medium"
+                      >71</span
+                    >
+                  </div>
+                  <div class="metric-row__bar">
+                    <span
+                      class="metric-row__fill metric-row__fill--medium"
+                      style="--value: 71%"
+                    ></span>
+                  </div>
+                </li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="dashboard__middle">
+            <article class="insights-card">
+              <h2 class="insights-card__title">Сильные стороны</h2>
+              <ul class="insights-card__list insights-card__list--strengths">
+                <li class="insights-card__item">
+                  Регулярные коммиты за последние 3 месяца
+                </li>
+                <li class="insights-card__item">
+                  Понятные README в основных проектах
+                </li>
+                <li class="insights-card__item">
+                  Чистая структура кода и именование
+                </li>
+              </ul>
+            </article>
+
+            <article class="insights-card">
+              <h2 class="insights-card__title">Точки роста</h2>
+              <ul class="insights-card__list insights-card__list--improvements">
+                <li class="insights-card__item">
+                  Нет тестов и CI ни в одном проекте
+                </li>
+                <li class="insights-card__item">
+                  В резюме мало измеримых результатов
+                </li>
+                <li class="insights-card__item">
+                  Проекты учебного уровня без деплоя
+                </li>
+              </ul>
+            </article>
+          </div>
+
+          <h2 class="dashboard__title">Проверенные репозитории</h2>
+          <ul class="repos-grid">
+            <li>
+              <article class="repo-card">
+                <div class="repo-card__head">
+                  <h3 class="repo-card__name">portfolio-site</h3>
+                  <span class="status-badge status-badge--high">78</span>
+                </div>
+                <p class="repo-card__lang">JavaScript</p>
+                <p class="repo-card__tip">
+                  Добавьте адаптив под 360px и описание стека в README.
+                </p>
+              </article>
+            </li>
+            <li>
+              <article class="repo-card">
+                <div class="repo-card__head">
+                  <h3 class="repo-card__name">todo-api</h3>
+                  <span class="status-badge status-badge--medium">61</span>
+                </div>
+                <p class="repo-card__lang">Node.js</p>
+                <p class="repo-card__tip">
+                  Нет валидации входных данных. Добавьте тесты на эндпоинты.
+                </p>
+              </article>
+            </li>
+            <li>
+              <article class="repo-card">
+                <div class="repo-card__head">
+                  <h3 class="repo-card__name">python-labs</h3>
+                  <span class="status-badge status-badge--low">34</span>
+                </div>
+                <p class="repo-card__lang">Python</p>
+                <p class="repo-card__tip">
+                  Репозиторий без описания. Разделите задачи по папкам.
+                </p>
+              </article>
+            </li>
+          </ul>
+
+          <article class="plan-card">
+            <h2 class="plan-card__title">План на 2 недели</h2>
+            <ul class="plan-card__list">
+              <li class="plan-card__item">
+                <input
+                  class="plan-card__checkbox visually-hidden"
+                  type="checkbox"
+                  id="sample-step-1"
+                  checked
+                />
+                <label class="plan-card__label" for="sample-step-1">
+                  Написать README с запуском и скриншотами для todo-api
+                </label>
+              </li>
+              <li class="plan-card__item">
+                <input
+                  class="plan-card__checkbox visually-hidden"
+                  type="checkbox"
+                  id="sample-step-2"
+                />
+                <label class="plan-card__label" for="sample-step-2">
+                  Покрыть тестами основные эндпоинты
+                </label>
+              </li>
+              <li class="plan-card__item">
+                <input
+                  class="plan-card__checkbox visually-hidden"
+                  type="checkbox"
+                  id="sample-step-3"
+                />
+                <label class="plan-card__label" for="sample-step-3">
+                  Настроить деплой и добавить ссылку в резюме
+                </label>
+              </li>
+              <li class="plan-card__item">
+                <input
+                  class="plan-card__checkbox visually-hidden"
+                  type="checkbox"
+                  id="sample-step-4"
+                />
+                <label class="plan-card__label" for="sample-step-4">
+                  Добавить в резюме 3 пункта с измеримым результатом
+                </label>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <script src="./js/main.js"></script>
+    <script src="./js/analyze.js"></script> 
+  </body>
+</html>
